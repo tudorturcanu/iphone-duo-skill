@@ -2,7 +2,7 @@
 
 Original summary of Apple's articles *Choosing a camera by the direction it faces* (AVKit) and *Registering a camera
 capture accessory on iPhone Duo* (AVFoundation), plus tech talks 111464 (multiple displays and scenes) and 111465
-(camera). Checked against Apple's docs on 2026-11-02. Read this only for apps that capture photos or video, or that
+(camera). Checked against Apple's docs on 2026-11-09. Read this only for apps that capture photos or video, or that
 show content across both displays. Back to the [main reference](apple-hig-designing-for-iphone-duo.md).
 
 Availability: `AVCaptureDeviceDirectionCoordinator`, `AVCaptureDeviceDescriptor`, `AVCaptureDeviceDirectionMap`, the
@@ -81,7 +81,7 @@ registration = registerSceneAccessory(accessory)   // UISceneAccessoryRegistrati
   only while the device is open, the app is in the foreground, and a capture session runs. The capture interface must
   work fully without it, and essential controls stay there. Hide outer-display controls when it isn't available.
 - Xcode 27.1's simulator incorrectly allowed both displays without active capture; 27.2 fixes this (190155353).
-  Don't rely on that simulator behavior. See the [release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes), checked 2026-11-02.
+  Don't rely on that simulator behavior. See the [release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes), checked 2026-11-09.
 - You declare a kind of content and pass no display, session, or camera; the system finds the capture session.
 - Share state by giving both sides the same model object (SwiftUI closure capture, or `userInfo` read back from
   `connectionOptions.sceneAccessoryUserInfo` in the scene delegate). Hold a strong reference; keep persistent state in the model.

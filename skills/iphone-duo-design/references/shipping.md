@@ -2,7 +2,7 @@
 
 Source: Apple's news post [Prepare and submit your apps for iPhone Duo](https://developer.apple.com/news/?id=kkphp5qo)
 (2026-10-05), its [Three steps](https://developer.apple.com/iphone-duo/prepare/) checklist, and the App Store
-Connect help pages, checked 2026-11-02. Read this only when the user asks about submission. Back to the [main reference](apple-hig-designing-for-iphone-duo.md).
+Connect help pages, media specifications checked 2026-11-20. Read this only when the user asks about submission. Back to the [main reference](apple-hig-designing-for-iphone-duo.md).
 
 - **Dates.** iPhone Duo is available to customers from **October 23, 2026**. Apps and games optimized for it can be
   submitted in App Store Connect now. **Starting April 2027, every app submitted using the iOS 27.1 SDK or later must
@@ -19,8 +19,9 @@ Connect help pages, checked 2026-11-02. Read this only when the user asks about 
   display: `simctl io <device> enumerate`, then `screenshot --display=<id>`, and use the pose each screenshot is meant
   to show (outer for the compact layout, inner landscape for list + detail).
 - **App previews** (15 to 30 seconds; up to 3 per device size and language; `.mov`, `.m4v`, `.mp4`, H.264; 500 MB
-  max). Accepted sizes 886 × 1920 portrait or 1920 × 886 landscape. Device resolutions are 2034 × 1398 and
-  2853 × 2007 (19.5:9).
+  max). Export at 886 × 1920 portrait or 1920 × 886 landscape. Frame the recording within that canvas while
+  preserving the display’s proportions. The outer and inner display resolutions above apply to screenshots.
+  [Apple app preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications)
 - **Product page.** There are new product page header and search-result assets, and templates and guidance at
   [asset best practices](https://developer.apple.com/app-store/asset-best-practices/). Their sizes aren't
   Duo-specific: see the [creative assets specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications).

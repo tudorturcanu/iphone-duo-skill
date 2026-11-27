@@ -2,9 +2,8 @@
 name: iphone-duo-design
 description: Adapts, builds, and reviews SwiftUI and UIKit apps for iPhone Duo, Apple's dual-display hinged iPhone (the folding, book-style iPhone with an outer and inner display). Use whenever the user mentions iPhone Duo, a foldable or dual-screen iPhone, the hinge or fold, half-folded, book or tabletop poses, reserved regions, arrangement views, side or vertical toolbars and tab bars on iPhone, or wants an iOS app audited, fixed, specced, or prepared for App Store submission (screenshots, previews) for iPhone Duo, or has a camera app that must follow which way each display's camera faces. Not for Android foldables (Galaxy Z Fold or Flip), Surface Duo, visionOS, external displays, or general iPad multitasking.
 license: MIT
-compatibility: Needs bash; ripgrep optional (falls back to grep). JSON .xcproj audits also need Python 3. Duo simulator verification needs Xcode 27.1 or a newer release with Duo support (27.2 final checked November 2026). No network.
 metadata:
-  version: "1.3.6"
+  version: "1.3.10"
   author: tudorturcanu
 allowed-tools: Read Grep Glob Bash(bash ${CLAUDE_SKILL_DIR}/scripts/audit_duo_readiness.sh *) Bash(xcrun simctl list devicetypes*)
 ---
@@ -14,8 +13,9 @@ allowed-tools: Read Grep Glob Bash(bash ${CLAUDE_SKILL_DIR}/scripts/audit_duo_re
 iPhone Duo is still an iPhone; all iOS guidance applies. New: two displays, a hinge, many poses,
 reserved regions, and bars that move to the side. Make the app **adapt**. Don't build a "Duo mode."
 
-No installs or network; the audit script is read-only. `<skill-dir>` is this file's folder (`${CLAUDE_SKILL_DIR}` in
-Claude Code). When a rule isn't enough: [the reference](references/apple-hig-designing-for-iphone-duo.md) (signatures, rationale, links).
+The read-only audit uses Bash. It uses ripgrep when available and needs Python 3 for JSON `.xcproj` files. Duo simulator verification requires Xcode 27.1 or later. The audit runs locally. `<skill-dir>` is this file's
+folder (`${CLAUDE_SKILL_DIR}` in Claude Code). See the [reference](references/apple-hig-designing-for-iphone-duo.md)
+for API signatures and code patterns.
 
 ## Mental model
 
@@ -56,7 +56,7 @@ Scope: change only the app code the user asked about; fix what breaks. Move acti
 features or data sources nobody asked for. React Native / Flutter bars drawn in JS or Dart never move to the side.
 **Design specs** (no code): describe what people see in each pose in plain words, keep it short, and put API names
 in a brief "Implementation notes" section at the end.
-> **APIs** (checked against Apple's docs, 2026-11-02). Every API named in this file exists. Fold, arrangement, hinge,
+> **APIs** (checked against Apple's docs, 2026-11-09). Every API named in this file exists. Fold, arrangement, hinge,
 > and vertical-bar APIs are **iOS 27.1** (final in Xcode 27.1); `visibilityPriority`,
 > `ToolbarOverflowMenu`, `.topBarPinnedTrailing` are 27.0. Guard with `#available` below the deployment target. Signatures are in the reference; anything named in
 > neither: don't guess, leave a marked `TODO`.
@@ -67,7 +67,7 @@ in a brief "Implementation notes" section at the end.
 - Size from size classes, layout margins, and safe-area insets. No `UIScreen.main` (deprecated; its bounds keep the outer size after unfolding;
   use the view's bounds, `window?.windowScene?.screen`, `traitCollection.displayScale`), fixed device sizes,
   `userInterfaceIdiom` or orientation branches, or magic status-bar / Dynamic Island padding.
-- Regular width no longer means iPad. Aspect-fill media crops more here: pick fill or fit from the aspect ratio.
+- Regular width can occur on iPhone. Pick media fill or fit from the aspect ratio. On UIKit, check where custom views get their margins when adapting a layout. [UIKit margin behavior](references/apple-hig-designing-for-iphone-duo.md#5-beyond-the-hig-developer-article-and-tech-talks).
 - Insets differ per side: use `bounds.inset(by: safeAreaInsets)`, never `width - insets.left * 2`. Ignore safe
   areas only on specific edges, and only for backgrounds, never scrolling or interactive content.
 - `UIRequiresFullScreen` is honored but the app still resizes on open/close, so it saves no work; plan to drop it.
@@ -154,7 +154,7 @@ NavigationStack {
 - [ ] Partially folded: no text or tap targets in the fold, panes balanced, even grid columns, minimal movement
 - [ ] Inner camera active, and a Live Activity on the outer display: nothing important is covered
 - [ ] Split View as left and right app, and right-to-left: controls on the outer / hardware edge, content inset
-- [ ] Outer ↔ inner transition keeps state (scroll, selection, drafts)
+- [ ] Outer → inner → outer keeps the selected item, draft, and intended scroll anchor. Run the round trip with a sheet or editor active when applicable, and verify its actions in both widths.
 - [ ] Narrowest size: key actions visible, the rest in the system overflow menu
-- [ ] Every toolbar item has title + symbol; no custom ellipsis menu; no custom bars
+- [ ] Every icon toolbar item has title + symbol; text-only actions allowed; no custom ellipsis menu or bars
 - [ ] Games: screen filled in every pose, no plain black letterbox

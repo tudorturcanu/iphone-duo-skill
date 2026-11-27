@@ -8,12 +8,12 @@ text or images. Read the sources for exact wording and diagrams:
 
 - HIG article: https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo
   (Markdown version: https://developer.apple.com/tutorials/data/design/human-interface-guidelines/designing-for-iphone-duo.md).
-  Last checked against the source on 2026-11-02. Tracked by section hashes in `tests/hig-duo.sha256`.
-  Re-read Discussion, Reserved regions, Arrangement views, and Vertical controls after their hashes changed;
-  the summarized design guidance still matches. Implementation-guide drift was also reviewed on 2026-11-02.
+  Last checked against the source on 2026-11-09. Tracked by section hashes in `tests/hig-duo.sha256`.
+  Re-read Discussion, Anatomy, Arrangement views, and Vertical controls after their hashes changed;
+  the summarized design guidance still matches. Implementation-guide drift was also reviewed on 2026-11-09.
 - Developer article: https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo
 - Apple's checklist: [Three steps to make your app shine on iPhone Duo](https://developer.apple.com/iphone-duo/prepare/)
-  (SDK tiers, resize patterns to fix, testing tools, product page badge). Checked 2026-11-02; summarized in §5.
+  (SDK tiers, resize patterns to fix, testing tools, product page badge). Checked 2026-11-09; summarized in §5.
 - Related: [Designing for iOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios),
   [Layout](https://developer.apple.com/design/human-interface-guidelines/layout),
   [Split views](https://developer.apple.com/design/human-interface-guidelines/split-views),
@@ -289,18 +289,22 @@ Rules:
 - `toolbarVerticalBehavior` is resolved per window or presentation (a `NavigationStack` uses its top view, a
   `TabView` its selected tab), so disabling it for one immersive screen belongs on a full-screen cover or sheet.
 
+**UIKit layout margins**
+- On iOS 27.1 and later, plain `UIView` starts with zero layout margins. View controllers still supply system minimum margins according to their presentation. When a subview is intended to inherit margins, check where its parent establishes them and use `preservesSuperviewLayoutMargins` as appropriate. Verify the resulting inset in both widths and in presentations. [iOS and iPadOS 27.2 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_2-release-notes)
+
 **Testing**
 - Xcode 27.1 is the minimum released baseline. [Xcode 27.2](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes)
-  is now final and supports Duo simulation, including StandBy in Device Hub (189236369). Checked 2026-11-02.
-  Poses come from Device Hub; Xcode Previews have a "Display" override for the outer display.
+  is the current stable release as of 2026-11-20 and supports StandBy in Device Hub (189236369).
+  Set poses in Device Hub. [Xcode 27.3 beta 2](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)
+  documents a Duo preview rendering fix (185995983) and hinge angle control via `XCUIHinge` in UI automation (187479559).
+  Check the installed SDK before using beta automation and use Device Hub poses on 27.1 and 27.2.
 - In 27.2, captures can stay black for several minutes after boot (187146039). Check the active display and retry
   after startup. Modifier keys can stop after a display switch; click the visible screen to restore them (189465196).
 - Device Hub cannot expose Duo screen content to VoiceOver or Accessibility Inspector in 27.2 (187148389).
   Verify accessibility directly on hardware; a Device Hub check alone is insufficient.
 - Mac Catalyst compilation can fail for iOS 27.1-specific APIs in 27.2 (185924957). Isolate affected code with
   `#if !targetEnvironment(macCatalyst)` and keep a Catalyst fallback; runtime availability checks alone won't fix it.
-- New projects in Xcode 27.2 default to JSON `.xcproj` project configuration; existing projects can opt in through
-  the File inspector ([format documentation](https://developer.apple.com/documentation/xcode/updating-your-xcode-project-configuration-file-format)).
+- Xcode 27.2 supports JSON `.xcproj` project configuration. Check the project’s actual format in the File inspector ([format documentation](https://developer.apple.com/documentation/xcode/updating-your-xcode-project-configuration-file-format)).
   The audit reads `.pbxproj` and `.xcproj` full-screen settings; JSON projects also contribute scene-generation
   evidence. Python 3 is required only for `.xcproj`. It handles Xcode-emitted comments and trailing commas;
   unsupported JSON5 syntax or malformed input exits 2. Review inherited/conditional settings and `.xcconfig`
@@ -326,7 +330,7 @@ Don't hard-code "Face ID" in UI text; read `LAContext().biometryType`.
 
 ## 6. API reference
 
-Checked against Apple's developer docs on 2026-11-02. **iOS 27.1** (final release in Xcode 27.1) unless noted. Guard with
+Checked against Apple's developer docs on 2026-11-09. **iOS 27.1** (final release in Xcode 27.1) unless noted. Guard with
 `if #available(iOS 27.1, *)` when the deployment target is lower.
 
 **Reserved regions**
@@ -341,7 +345,7 @@ Checked against Apple's developer docs on 2026-11-02. **iOS 27.1** (final releas
 - UIKit reads in `updateConstraints()` are tracked: UIKit calls it again when the regions change. Update the affected
   constraint constants there and call `super.updateConstraints()` last. For frame-based views, register the reads
   there and request layout, then compute frames in `layoutSubviews()`. A size change alone isn't a region-change signal.
-  Sources: [UIKit query](https://developer.apple.com/documentation/uikit/uiview/reservedregions(kind:options:)),
+  Sources: [UIKit query](https://developer.apple.com/documentation/uikit/uiview/reservedregions%28kind%3Aoptions%3A%29),
   [UIKit overview](https://developer.apple.com/documentation/uikit/uiview/reservedregion),
   [SwiftUI overview](https://developer.apple.com/documentation/swiftui/reservedregion).
 
@@ -473,4 +477,4 @@ custom `Layout`. Regions use the reader's top-leading origin and are mirrored fo
 keep that behavior for layouts that mirror automatically. Use `layoutDirectionBehavior: .fixed` for positioning
 that doesn't mirror. A custom `Layout`'s placement bounds may have a nonzero origin: calculate locally from zero,
 then add `bounds.origin` when placing subviews. Don't add region margins twice. See the
-[query documentation](https://developer.apple.com/documentation/swiftui/geometryproxy/reservedregions(kind:options:layoutdirectionbehavior:)).
+[query documentation](https://developer.apple.com/documentation/swiftui/geometryproxy/reservedregions%28kind%3Aoptions%3Alayoutdirectionbehavior%3A%29).
