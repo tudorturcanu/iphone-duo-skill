@@ -8,8 +8,8 @@ text or images. Read the sources for exact wording and diagrams:
 
 - HIG article: https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo
   (Markdown version: https://developer.apple.com/tutorials/data/design/human-interface-guidelines/designing-for-iphone-duo.md).
-  Last checked against the source on 2026-11-09. Tracked by section hashes in `tests/hig-duo.sha256`.
-  Re-read Discussion, Anatomy, Arrangement views, and Vertical controls after their hashes changed;
+  Last checked against the source on 2026-11-30. Tracked by section hashes in `tests/hig-duo.sha256`.
+  Re-read Discussion, Anatomy, Reserved regions, and Vertical controls after their hashes changed on 2026-11-30;
   the summarized design guidance still matches. Implementation-guide drift was also reviewed on 2026-11-09.
 - Developer article: https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo
 - Apple's checklist: [Three steps to make your app shine on iPhone Duo](https://developer.apple.com/iphone-duo/prepare/)

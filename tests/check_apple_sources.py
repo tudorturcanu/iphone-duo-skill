@@ -83,11 +83,11 @@ def main():
     if meta.get("title") != "Xcode 27.1 Release Notes":
         problems.append(f"Xcode 27.1 release notes title changed from 'Xcode 27.1 Release Notes' to '{meta.get('title')}': re-check SKILL.md and references/")
 
-    # 27.2 RC replaces the old beta exclusion. Track issue status, not just presence:
+    # 27.2 replaces the old beta exclusion. Track issue status, not just presence:
     # a known issue becoming resolved must prompt a review of the testing advice.
     release_url = DEV + "tutorials/data/documentation/xcode-release-notes/xcode-27_2-release-notes"
     rc_meta = json.loads(get(release_url + ".json"))["metadata"]
-    if rc_meta.get("title") != "Xcode 27.2 RC Release Notes":
+    if rc_meta.get("title") != "Xcode 27.2 Release Notes":
         problems.append(f"Xcode 27.2 status changed to '{rc_meta.get('title')}': re-check SKILL.md and references/")
     statuses = release_issue_statuses(get(release_url + ".md"))
     expected = {
