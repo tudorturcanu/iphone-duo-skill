@@ -11,6 +11,15 @@ All notable changes to this skill are listed here. Versions follow [Semantic Ver
 - Original standalone Mail, Notes, Media, and Layout examples with local draft continuity, functional interactions, synthesized audio, and live web viewport measurements.
 - Interactive developer lab in the Duo Field Guide: five guided experiments, width and region controls, fragile/adaptive comparisons, a developer inspector with Swift patterns and illustrative event traces, state-preservation exercises, and challenge feedback. The lab is explicitly a browser teaching model, with no device measurements or Swift execution implied.
 
+## [1.3.10] - 2026-11-30
+
+Synced `iphone-duo-design` with `iosskills.xyz` and updated HIG drift checks.
+
+### Changed
+- Synced `SKILL.md`, `references/apple-hig-designing-for-iphone-duo.md`, `references/cameras-and-scene-accessories.md`, and `references/shipping.md` with `v1.3.10`.
+- Re-read Apple's *Designing for iPhone Duo* HIG article (`Discussion`, `Anatomy`, `Reserved regions`, `Vertical controls`) and refreshed `tests/hig-duo.sha256`.
+- Updated `tests/check_apple_sources.py` to expect `Xcode 27.2 Release Notes` (final release).
+
 ## [1.3.6] - 2026-11-06
 
 Reviewed against Xcode 27.2 final release and updated Apple guidelines.
